@@ -1,0 +1,28 @@
+mdmm is a source-system-agnostic tool for profiling and transforming data as part of the migration process. 
+
+The target system currently supported is Islandora 7, specifically LYRASIS-hosted instances. 
+
+The following tools currently exist for harvesting data from source systems and organizing it so you can work with it via mdmm: 
+- https://github.com/lyrasis/cdmtools/[CONTENTdm]
+- https://github.com/lyrasis/omeka-data-tools[Omeka]
+
+Once the source data has been harvested, you can use mdmm to produce a unified view of the data that will be migrated, and transform the data in various ways, including: 
+
+* Produce csv reports of metadata for analysis in OpenRefine. This serves two main functions: 
+** Support the creation of source data -> MODS mappings
+** Provided to client for review and automated cleanup specification
+
+* Perform YAML-configurable automated metadata cleanup and transformation. This allows fast, iterative, flexible, repeatable changes to be made to the data in the "migration layer" (i.e. not by the client in the source system, and not in the Islandora MODS). These changes may be applied to all fields across all collections, or may be limited by collection, field, or both. The types of cleanup processes supported currently includes: 
+** Find/replace - literal and regular expression supported. These can be specified in multiple phases: 
+*** preliminary - example: strip out strange characters that break or complicate the following cleanup steps
+*** splits - add a consistent multivalued field delimiter across all fields (';;;' is the default)
+*** general purpose - all the other stuff to clean up or change. Multivalue splits are respected so end and beginning of each value are matched
+*** final cross-multivalue - ignores multivalue splits, which allows you to remove spurious splits that may have been introduced, and do some other kinds of cleanup
+** Date format standardization
+** Addition of constant values per collection (to new or existing fields)
+** Standardize the case of the first character of a field (for example, to avoid spurious split subject or genre facets because some values started with a capital letter and others did not)
+** Conditionally move field value to another field
+** Conditionally move field value to another field and replace it in source field with specified value (example: sometimes `type`='Map'. If we want to map `type` to `mods:typeOfResource`, we can move 'Map' to `format` and replace it in `type` with 'cartographic')
+** Conditionally derive new fields and field values from existing fields, without modifying existing fields
+** Extract data from one field to another: Match part of existing field and put the matching string into a new field
+
