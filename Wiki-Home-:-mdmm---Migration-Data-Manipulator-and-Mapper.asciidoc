@@ -3,12 +3,13 @@ mdmm is a source-system-agnostic tool for profiling and transforming data as par
 The target system currently supported is Islandora 7, specifically LYRASIS-hosted instances. 
 
 The following tools currently exist for harvesting data from source systems and organizing it so you can work with it via mdmm: 
-- https://github.com/lyrasis/cdmtools/[CONTENTdm]
-- https://github.com/lyrasis/omeka-data-tools[Omeka]
 
-Once the source data has been harvested, you can use mdmm to produce a unified view of the data that will be migrated, and transform the data in various ways, including: 
+* https://github.com/lyrasis/cdmtools/[CONTENTdm]
+* https://github.com/lyrasis/omeka-data-tools[Omeka]
 
-* Produce csv reports of metadata for analysis in OpenRefine. This serves two main functions: 
+Once the source data has been harvested, mdmm produces a unified view of the data that will be migrated, and transform the data in various ways, including: 
+
+* Produce csv reports of metadata (in compact or exploded formats) for analysis in OpenRefine. This serves two main functions: 
 ** Support the creation of source data -> MODS mappings
 ** Provided to client for review and automated cleanup specification
 
@@ -26,3 +27,8 @@ Once the source data has been harvested, you can use mdmm to produce a unified v
 ** Conditionally derive new fields and field values from existing fields, without modifying existing fields
 ** Extract data from one field to another: Match part of existing field and put the matching string into a new field
 
+* Map source data to MODS
+** Allows configuration of which top-level MODS elements must be single-value, and handles consolidation of mappings from multiple source fields under one parent element
+** Allows easy combination of multiple source field values into one MODs element
+** Allows easy specification of different multi-field MODS mapping options for fields, depending on presence of field values
+** Puts the MODS elements in an opinionated order (titleInfo first, with `usage=primary` title first; names next, with personal names specified as authors or creators first, etc). Currently hardcoded and NOT configurable.
