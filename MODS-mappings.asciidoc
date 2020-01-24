@@ -1,3 +1,7 @@
+:toc:
+:toc-placement!:
+toc::[]
+
 == Definitions
 
 mappings file:: CSV file containing all your mapping specs
@@ -43,3 +47,76 @@ Other things to note:
 - %insertcurrentdate% - inserts current date in format YYYY-MM-DD
 - %migcollectionid% - inserts collection name/alias (same value used to organize collections into directories)
 - %migrecordid% - inserts the record id
+
+== Other things to know
+
+=== Single-instance MODS top-level elements
+MODS top-level elements where only one instance should be allowed are specified in your config, under `single_mods_top_elements`. If you specify `physicalDescription` here, if you mappings result in: 
+
+----
+<physicalDescription>
+  <form>photograph</form>
+</physicalDescription>
+<physicalDescription>
+  <form>photographic negative</form>
+</physicalDescription>
+----
+
+The final result will be:
+
+----
+<physicalDescription>
+  <form>photograph</form>
+  <form>photographic negative</form>
+</physicalDescription>
+----
+
+=== Order of MODS elements in final MODS XML
+Mdmm applies an opinionated ordering of MODS elements to every record, as follows: 
+
+* titles
+** primary title first
+** untyped non-primary titles next
+** typed non-primary titles last
+* part
+* names
+** personal authors first
+** personal creators next
+** corporate authors next
+** corporate creators next
+** untyped authors next
+** untyped creators next
+** interviewees next
+** interviewers next
+** personal contributors next
+** other personal names next
+** family names next
+** conference names next
+** corporate contributors next
+** other corporate names next
+** untyped, no-role names last
+* originInfo
+* subject
+* abstract
+* typed_notes('content')
+* tableOfContents
+* typeOfResource
+* physicalDescription
+* genre
+* typed_notes('system details')
+* language
+* notes (untyped or not specially handled types)
+* typed_notes('ownership')
+* targetAudience
+* relatedItem
+* location
+* classification
+* accessCondition      
+* typed_notes('preferred citation')
+* identifier
+* recordInfo
+* extension
+
+=== MODS validation
+
+Specify the path to the MODS schema against which to validate in your config file under `mods_schema`.
