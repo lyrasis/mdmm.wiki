@@ -1,0 +1,41 @@
+== Definitions
+
+mappings file:: CSV file containing all your mapping specs
+mapping spec:: One line in mappings file, specifying an array of alternative mappings for a field/group of fields. Multiple alternative mappings are separated by ';;;'
+mapping:: The single pattern from the mapping spec used to turn a given set of fields into MODS
+
+Minimum required mappings file format is: 
+
+|===
+|coll |MODS
+
+|coll1 
+|<typeOfResource>%type%</typeOfResource>
+
+|coll1
+|<location><physicalLocation type="text">%reposi%</physicalLocation><shelfLocator>%callnumber%</shelfLocator></location>;;;<location><physicalLocation type="text">%reposi%</physicalLocation></location>
+
+|coll1
+|<classification authority="lcc">%callnumber%</classification>
+|===
+
+You can include other columns if you like, but they are ignored. 
+
+The mapping specs for each collection are deduplicated before mapping commences, so you do not need to deduplicate manually.
+
+The values between '%' are the fields used in the migrecords and cleanrecords in MDMM's JSON format. These correspond to field nickname for CONTENTdm data and fieldname for Omeka data. 
+
+There are a limited number of special non-fieldname values you can include between '%' in your mappings. See "Built-in substitutions" below for details.
+
+Other things to note: 
+
+- The mapper does NOT ensure your mappings are valid. MODS validation is done after records are mapped and invalid records are be reported in logs. You will need to use this data to go back and fix your mappings, then re-run the map_records function.
+- The second mapping spec in the example above gives two alternative mappings. If both the %reposi% and %callnumber% fields are populated in a record, the first mapping will be used. If %reposi% is populated but %callnumber% is not, the second mapping will be used. Only the presence of field values in the given record are tested. The first mapping in the mapping spec where all the field values are populated is the mapping that will be used.
+- %callnumber% field is referenced in both the 2nd and 3rd mapping specs. If %reposi% and %callnumber% fields are populated in a record, the value(s) from %callnumber% will be mapped to *both* `location/shelfLocator` and `classification` elements. If %reposi% is not populated in a record, the 2nd mapping spec gets skipped. %callnumber% will be mapped only to the `classification` element.
+- You could achieve the same result by using the sole mapping from the 3rd mapping spec as the final alternative mapping in the 2nd mapping spec
+
+== Built-in substitutions
+
+- %insertcurrentdate% - inserts current date in format YYYY-MM-DD
+- %migcollectionid% - inserts collection name/alias (same value used to organize collections into directories)
+- %migrecordid% - inserts the record id
