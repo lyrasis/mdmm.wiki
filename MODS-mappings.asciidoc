@@ -4,6 +4,10 @@ mappings file:: CSV file containing all your mapping specs
 mapping spec:: One line in mappings file, specifying an array of alternative mappings for a field/group of fields. Multiple alternative mappings are separated by ';;;'
 mapping:: The single pattern from the mapping spec used to turn a given set of fields into MODS
 
+== Format for mappings file
+
+If preparing mappings file in Excel, save as a regular CSV (not UTF-8). Mdmm does not currently handle Excel's weird BOMs.
+
 Minimum required mappings file format is: 
 
 |===
